@@ -22,4 +22,3 @@ Here are this weeks ***NPL Advanced Stats*** sponsored by F&B Manufacturing.
 ![leverage sacko]({{ site.url }}/media/leverage_sacko_2026_wk13.png)
 
 ![leverage sacko by game]({{ site.url }}/media/leverage_games_sacko_2026_wk13.png)
-
