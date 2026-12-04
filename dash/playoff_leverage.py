@@ -202,8 +202,13 @@ def plot_teams(tab, week, label, fname):
 
         # percentages: current above the tick, loss/win below their markers
         def pct_label(text, x, dy, **kw):
-            # left-align labels at the 0% edge so they don't cross the axis
-            pos = dict(ha="left", xytext=(-2, dy)) if x < 3 else dict(xytext=(0, dy))
+            # align labels inward at the 0% / 100% edges so they stay inside the axes
+            if x < 3:
+                pos = dict(ha="left", xytext=(-2, dy))
+            elif x > 97:
+                pos = dict(ha="right", xytext=(2, dy))
+            else:
+                pos = dict(xytext=(0, dy))
             ax.annotate(text, (x, yi), **{**small, **pos, **kw})
 
         cur, lo, hi = (fmt_pct(r[k]) for k in ("current", "loss", "win"))
